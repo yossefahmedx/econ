@@ -659,13 +659,13 @@ function chRow(c,i,n,k){ const s=chStat(c); const p=s?s.p:null;
   <span class="pill ${s?mPill(p):''}">${s?p+'%':'لسه مابدأتش'}</span></div>`; }
 
 /* ---------- essay self grading ---------- */
-const GRADES={'1':'كاملة','0.5':'ناقصة','0':'غلط'};
+const GRADES=[['1','كاملة'],['0.5','ناقصة'],['0','غلط']];
 function essayGradeUI(q){
   const key=(q._t||'essay')+':'+q.n;
   const p=getProg(); const cur=p.essay[key];
   return `<div class="egrade" data-key="${key}" data-ch="${esc(q.ch||'المقالي')}">
     <span style="font-size:13px;color:var(--tx2);align-self:center">قيّم نفسك:</span>
-    ${Object.keys(GRADES).map(g=>`<button data-g="${g}" class="${String(cur)===g?'on':''}">${GRADES[g]}</button>`).join('')}
+    ${GRADES.map(([g,lab])=>`<button data-g="${g}" class="${String(cur)===g?'on':''}">${lab}</button>`).join('')}
   </div>`;
 }
 function bindGrades(scope){
@@ -858,7 +858,7 @@ function renderExamReport(){
       <div class="note" style="margin-top:8px;white-space:pre-line">${esc(q.a)}</div>
       ${q.e?`<div class="note" style="margin-top:6px;font-size:14px">${esc(q.e)}</div>`:''}
       <div class="egrade" data-i="${i}"><span style="font-size:13px;color:var(--tx2);align-self:center">قيّم نفسك:</span>
-      ${Object.keys(GRADES).map(g=>`<button data-g="${g}" class="${cur!==null&&String(cur)===g?'on':''}">${GRADES[g]}</button>`).join('')}</div></div>`;
+      ${GRADES.map(([g,lab])=>`<button data-g="${g}" class="${cur!==null&&String(cur)===g?'on':''}">${lab}</button>`).join('')}</div></div>`;
     }
     const mine=exam.ans[i], ok = mine!==null && String(mine)===String(q.a);
     return `<div class="examq"><div class="row2"><span class="pill ${q.type==='tf'?'':'acc'}">${q.type==='tf'?'صح/غلط':'اختياري'}</span><span class="pill">${esc(q.ch)}</span><span class="pill mono">#${i+1}</span><span class="pill ${ok?'ok':'no'}">${ok?'صح':'غلط'}</span></div>
