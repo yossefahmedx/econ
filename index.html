@@ -145,6 +145,31 @@ html[data-theme="dark"] .chip.on{color:#06231d}
 table{width:100%; border-collapse:collapse; font-size:14.5px; margin:10px 0}
 th,td{border:1px solid var(--line); padding:8px 10px; text-align:right}
 th{background:var(--bg3); font-weight:700}
+
+/* mastery + exam + stats */
+.mbar{height:6px;border-radius:99px;background:var(--bg3);overflow:hidden;margin-top:7px;max-width:260px}
+.mbar i{display:block;height:100%;border-radius:99px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:15px}
+.timer.hot{background:var(--no-soft);color:var(--no)}
+.egrade{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.egrade button{font-family:inherit;font-size:13.5px;font-weight:700;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--tx);cursor:pointer}
+.egrade button.on[data-g="1"]{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.egrade button.on[data-g="0.5"]{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.egrade button.on[data-g="0"]{border-color:var(--no);background:var(--no-soft);color:var(--no)}
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+@media(min-width:640px){.statgrid{grid-template-columns:1fr 1fr 1fr 1fr}}
+.stat{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:var(--sh)}
+.stat .n{font-size:24px;font-weight:800;color:var(--acc);line-height:1.3;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--tx2)}
+.rk{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.rk:last-child{border-bottom:0}
+.rk .k{width:26px;height:26px;border-radius:8px;background:var(--bg3);color:var(--tx2);display:grid;place-items:center;font-size:12.5px;font-weight:800;flex:none;margin-top:2px}
+.rk .b{flex:1;min-width:0;font-size:14.5px}
+.rk .b small{display:block;color:var(--tx2);font-size:12.5px}
+.examq{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--bg2)}
+.examq .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.ansline{font-size:14.5px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.ansline b.ok{color:var(--ok)} .ansline b.no{color:var(--no)}
 </style>
 </head>
 <body>
@@ -159,7 +184,7 @@ th{background:var(--bg3); font-weight:700}
   </div>
 </header>
 <main class="wrap" id="app"></main>
-<footer>إعداد يوسف أحمد · كل الحقوق محفوظة</footer>
+<footer>© ٢٠٢٦ يوسف أحمد — Syntax Development · 01206527199<br><span style="opacity:.75">جميع الحقوق محفوظة</span></footer>
 <script>
 const TOPICS = [
 {t:"الاقتصاد يعني إيه؟",s:"التعريف، ليه هو علم اختيار، وبدايته",h:`
@@ -419,7 +444,9 @@ function homeView(){
   <div class="grid two" style="margin-top:16px">
     <div class="tile" data-go="#/sharh"><div class="ic">◈</div><div class="tt"><b>الشرح</b><small>${TOPICS.length} موضوع من الصفر</small></div><div class="chev">‹</div></div>
     <div class="tile" data-go="#/bank"><div class="ic">☰</div><div class="tt"><b>بنك الأسئلة</b><small>${TF_CNT} صح/غلط · ${MCQ_CNT} اختياري · مقالي</small></div><div class="chev">‹</div></div>
-    <div class="tile" data-go="#/quiz"><div class="ic">◎</div><div class="tt"><b>الاختبارات</b><small>اختار الفصل واتمرّن</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/quiz"><div class="ic">◎</div><div class="tt"><b>الاختبارات</b><small>اختار الفصل واتمرّن · نسبة إتقانك لكل باب</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/exam"><div class="ic" style="background:var(--warn-soft);color:var(--warn)">⏱</div><div class="tt"><b>امتحان كامل</b><small>٤٠ سؤال · ٤٥ دقيقة · درجة من ١٠٠</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/stats"><div class="ic">▤</div><div class="tt"><b>الإحصائيات</b><small>مستواك، والأكتر غلط، والأبواب اللي محتاجة مراجعة</small></div><div class="chev">‹</div></div>
     <div class="tile" data-go="#/traps"><div class="ic">⚠</div><div class="tt"><b>ملخص المصايد</b><small>صفحة واحدة قبل الامتحان</small></div><div class="chev">‹</div></div>
   </div>
   ${w?`<div class="tile" style="margin-top:12px" data-go="#/wrongs"><div class="ic" style="background:var(--no-soft);color:var(--no)">↺</div><div class="tt"><b>راجع أخطاءك</b><small>${w} سؤال غلطت فيهم</small></div><div class="chev">‹</div></div>`:''}
@@ -464,6 +491,7 @@ function bankView(){
   app.querySelectorAll('.q').forEach(el=>{
     el.querySelector('.showmore').onclick = ()=>{ el.classList.toggle('open'); el.querySelector('.showmore').textContent = el.classList.contains('open')?'إخفاء الجواب':'اعرض الجواب'; };
   });
+  bindGrades(app);
   bindGo();
 }
 function qCard(q,k){
@@ -476,7 +504,8 @@ function qCard(q,k){
   } else {
     body = `<div style="white-space:pre-line">${esc(q.a)}</div>`;
   }
-  const ans = `<div class="ans">${body}${q.e?`<div class="note" style="margin-top:10px">${esc(q.e)}</div>`:''}</div>`;
+  const grade = q.type==='essay' ? essayGradeUI(q) : '';
+  const ans = `<div class="ans">${body}${q.e?`<div class="note" style="margin-top:10px">${esc(q.e)}</div>`:''}${grade}</div>`;
   const chPill = (q.ch && q.type!=='essay' && q.ch!==lab) ? `<span class="pill">${esc(q.ch)}</span>` : '';
   return `<div class="q"><div class="qh"><span class="${cls}">${lab}</span>${chPill}<span class="pill mono">#${k+1}</span></div>
   <div class="qtext">${esc(q.q)}</div>${ans}<span class="showmore">اعرض الجواب</span></div>`;
@@ -497,6 +526,7 @@ function wrongsView(){
   app.querySelectorAll('.q').forEach(el=>{
     el.querySelector('.showmore').onclick = ()=>{ el.classList.toggle('open'); el.querySelector('.showmore').textContent = el.classList.contains('open')?'إخفاء الجواب':'اعرض الجواب'; };
   });
+  bindGrades(app);
   $('#clr').onclick = ()=>{ if(confirm('تمسح كل الأخطاء؟')){ clearWrong(); wrongsView(); } };
   bindGo();
 }
@@ -506,12 +536,12 @@ let quiz=null;
 function quizSetup(){
   quiz=null;
   app.innerHTML = `<h1>الاختبارات</h1>
-  <p class="sub">اختار الفصل، وهنجيب لك ١٠ أسئلة عشوائية من البنك (صح/غلط واختياري) بتصحيح فوري وشرح.</p>
+  <p class="sub">اختار الفصل، وهنجيب لك ١٠ أسئلة عشوائية من البنك (صح/غلط واختياري) بتصحيح فوري وشرح. النسبة اللي جنب كل باب = نسبة إتقانك فيه من اللي حلته.</p>
   <div class="card" style="padding:14px">
-    ${DATA.chapters.map((c,i)=>({c,i,n:DATA.tf.filter(q=>q.ch===c).length+DATA.mcq.filter(q=>q.ch===c).length})).filter(o=>o.n>=6).map(({c,i,n},k)=>`<div class="topic" style="margin-bottom:8px" data-start="${i}"><div class="num">${k+1}</div><div><b>${c}</b><small>${n} سؤال متاح</small></div></div>`).join('')}
+    ${DATA.chapters.map((c,i)=>({c,i,n:DATA.tf.filter(q=>q.ch===c).length+DATA.mcq.filter(q=>q.ch===c).length})).filter(o=>o.n>=6).map(({c,i,n},k)=>chRow(c,i,n,k)).join('')}
     <div class="topic" style="margin-bottom:0" data-start="-1"><div class="num">◎</div><div><b>امتحان شامل</b><small>${TF_CNT+MCQ_CNT} سؤال من كل الفصول</small></div></div>
   </div>
-  <div class="row" style="margin-top:14px"><button class="btn" data-go="#/wrongs">راجع أخطاءك</button></div>`;
+  <div class="row" style="margin-top:14px"><button class="btn primary" data-go="#/exam">امتحان كامل بمؤقت</button><button class="btn" data-go="#/stats">إحصائياتك</button><button class="btn ghost" data-go="#/wrongs">راجع أخطاءك</button></div>`;
   app.querySelectorAll('[data-start]').forEach(e=> e.onclick=()=> startQuiz(+e.dataset.start));
   bindGo();
 }
@@ -565,6 +595,7 @@ function answer(btn,q){
     if(v===correct){ b.classList.add('good'); b.querySelector('.mark').textContent='✓'; }
     else if(v===chosen){ b.classList.add('bad'); b.querySelector('.mark').textContent='✕'; }
   });
+  rec(q._t+':'+q.n, q.ch, chosen===correct?1:0);
   const fb=$('#fb'); fb.classList.add('on');
   if(chosen===correct){ quiz.score++; fb.classList.add('good'); fb.innerHTML=`<b>صح ✓</b>${q.e?`<div style="margin-top:4px">${esc(q.e)}</div>`:''}`; }
   else {
@@ -601,6 +632,279 @@ function renderResult(){
   bindGo();
 }
 
+
+/* ---------- progress store (كل حاجة في المتصفح، مفيش أي حاجة بتتبعت لأي سيرفر) ---------- */
+const PKEY='econ_prog';
+function getProg(){ let p={}; try{p=JSON.parse(localStorage.getItem(PKEY)||'{}')||{}}catch(e){p={}} p.ch=p.ch||{}; p.q=p.q||{}; p.exam=p.exam||[]; p.essay=p.essay||{}; return p; }
+function saveProg(p){ try{ localStorage.setItem(PKEY,JSON.stringify(p)); }catch(e){} }
+function rec(key,ch,ok){ const p=getProg();
+  if(ch){ const c=p.ch[ch]||(p.ch[ch]={t:0,c:0}); c.t++; c.c+=ok; }
+  const q=p.q[key]||(p.q[key]={t:0,c:0}); q.t++; q.c+=ok; saveProg(p); }
+function chStat(ch){ const c=getProg().ch[ch]; if(!c||!c.t) return null; return {t:c.t,c:c.c,p:Math.round(c.c/c.t*100)}; }
+function mColor(p){ return p>80?'var(--ok)':p>=50?'var(--warn)':'var(--no)'; }
+function mPill(p){ return p>80?'ok':p>=50?'warn':'no'; }
+function chRow(c,i,n,k){ const s=chStat(c); const p=s?s.p:null;
+  return `<div class="topic" style="margin-bottom:8px" data-start="${i}"><div class="num">${k+1}</div>
+  <div style="flex:1;min-width:0"><b>${esc(c)}</b><small>${n} سؤال متاح${s?` · إتقان ${p}% (${s.c} من ${s.t})`:''}</small>
+  <div class="mbar"><i style="width:${s?p:0}%;background:${s?mColor(p):'transparent'}"></i></div></div>
+  <span class="pill ${s?mPill(p):''}">${s?p+'%':'لسه مابدأتش'}</span></div>`; }
+
+/* ---------- essay self grading ---------- */
+const GRADES={'1':'كاملة','0.5':'ناقصة','0':'غلط'};
+function essayGradeUI(q){
+  const key=(q._t||'essay')+':'+q.n;
+  const p=getProg(); const cur=p.essay[key];
+  return `<div class="egrade" data-key="${key}" data-ch="${esc(q.ch||'المقالي')}">
+    <span style="font-size:13px;color:var(--tx2);align-self:center">قيّم نفسك:</span>
+    ${Object.keys(GRADES).map(g=>`<button data-g="${g}" class="${String(cur)===g?'on':''}">${GRADES[g]}</button>`).join('')}
+  </div>`;
+}
+function bindGrades(scope){
+  scope.querySelectorAll('.egrade').forEach(el=>{
+    el.querySelectorAll('button').forEach(b=> b.onclick=()=>{
+      const key=el.dataset.key, ch=el.dataset.ch, g=b.dataset.g;
+      const p=getProg(); const old=p.essay[key];
+      if(old!==undefined && String(old)===g) return;
+      // لو فيه تقييم قديم، نشيله من العدادات الأول
+      if(old!==undefined){ const c=p.ch[ch]; if(c){ c.t-=1; c.c-=+old; } const q=p.q[key]; if(q){ q.t-=1; q.c-=+old; } }
+      p.essay[key]=g; saveProg(p);
+      rec(key, ch, +g);
+      el.querySelectorAll('button').forEach(x=> x.classList.toggle('on', x===b));
+    });
+  });
+}
+
+/* ---------- exam mode ---------- */
+const EXAM_MIN=45, EXAM_TF=16, EXAM_MCQ=20, EXAM_ESS=4, EKEY='econ_exam_open';
+function quota(pool,n){
+  const total=pool.reduce((a,x)=>a+x.n,0); if(!total) return {};
+  const out={}; let left=n;
+  pool.forEach(x=>{ out[x.ch]=Math.min(Math.floor(x.n*n/total), x.n); left-=out[x.ch]; });
+  const order=pool.map(x=>({ch:x.ch, frac:(x.n*n/total)-Math.floor(x.n*n/total)})).sort((a,b)=>b.frac-a.frac);
+  let guard=0;
+  while(left>0 && guard++<300){
+    let moved=false;
+    for(const o of order){ const cap=pool.find(x=>x.ch===o.ch).n; if(out[o.ch]<cap && left>0){ out[o.ch]++; left--; moved=true; } }
+    if(!moved) break;
+  }
+  return out;
+}
+function sampleType(arr,n){
+  const byCh={}; arr.forEach(q=>{ (byCh[q.ch]=byCh[q.ch]||[]).push(q); });
+  const pool=Object.keys(byCh).map(ch=>({ch,n:byCh[ch].length}));
+  const q=quota(pool,n); const out=[];
+  Object.keys(q).forEach(ch=>{ shuffle(byCh[ch].slice()).slice(0,q[ch]).forEach(x=>out.push(x)); });
+  return shuffle(out);
+}
+function buildExamQs(){
+  return [...sampleType(DATA.tf,EXAM_TF).map(q=>({...q,_t:'tf'})),
+          ...sampleType(DATA.mcq,EXAM_MCQ).map(q=>({...q,_t:'mcq'})),
+          ...shuffle(DATA.essay.slice()).slice(0,EXAM_ESS).map(q=>({...q,_t:'essay'}))];
+}
+function saveExam(){ try{ exam? localStorage.setItem(EKEY,JSON.stringify(exam)) : localStorage.removeItem(EKEY); }catch(e){} }
+function loadExam(){ try{ return JSON.parse(localStorage.getItem(EKEY)||'null'); }catch(e){ return null; } }
+let exam=null, examTimer=null;
+function mmss(ms){ const t=Math.max(0,Math.ceil(ms/1000)); const m=Math.floor(t/60), s=t%60; return (m<10?'0':'')+m+':'+(s<10?'0':'')+s; }
+function stopTimer(){ if(examTimer){ clearInterval(examTimer); examTimer=null; } }
+function startTimer(){
+  stopTimer();
+  const el=$('#tm'); if(!el) return;
+  const tick=()=>{
+    const left=exam.endAt-Date.now();
+    if(el){ el.textContent=mmss(left); el.classList.toggle('hot', left<5*60000); }
+    if(left<=0){ stopTimer(); finishExam(); }
+  };
+  tick(); examTimer=setInterval(tick,1000);
+}
+function examIntro(){
+  stopTimer();
+  const open=loadExam();
+  const p=getProg(); const hist=(p.exam||[]).slice(-3).reverse();
+  const live = open && !open.done && open.endAt>Date.now() ? open : null;
+  app.innerHTML=`<h1>امتحان كامل</h1>
+  <p class="sub">${EXAM_TF+EXAM_MCQ+EXAM_ESS} سؤال من كل الأبواب بنسبة زي امتحان حقيقي، ${EXAM_MIN} دقيقة، والدرجة من ١٠٠.</p>
+  <div class="card" style="padding:16px">
+    <dl class="kv">
+      <dt>الأسئلة</dt><dd>${EXAM_TF} صح/غلط + ${EXAM_MCQ} اختياري + ${EXAM_ESS} مقالي (المقالي في الآخر)</dd>
+      <dt>الوقت</dt><dd>${EXAM_MIN} دقيقة بمؤقت ظاهر، ولو الوقت خلص الامتحان بيتسلّم لوحده</dd>
+      <dt>مفيش رجوع</dt><dd>كل سؤال بتجاوب عليه وبتكمّل، مش هترجع له تاني</dd>
+      <dt>التصحيح</dt><dd>الصح/غلط والاختياري فورًا، والمقالي إنت اللي بتقيّم نفسه بعد الامتحان</dd>
+    </dl>
+  </div>
+  ${live?`<div class="note warn" style="margin-top:14px"><b>فيه امتحان مفتوح</b> فاضل ${mmss(live.endAt-Date.now())} — <a href="#/exam/run">كمّله</a></div>`:''}
+  ${hist.length?`<h2>آخر نتايجك</h2>`+hist.map(e=>`<div class="topic" style="cursor:default;margin-bottom:8px"><div class="num" style="background:${e.score>80?'var(--ok-soft)':'var(--warn-soft)'};color:${e.score>80?'var(--ok)':'var(--warn)'}">${e.score}</div><div><b>${e.score} من ١٠٠</b><small>${e.right} صح من ${e.total} · ${esc(e.date)}</small></div></div>`).join(''):''}
+  <div class="row" style="margin-top:16px"><button class="btn primary" id="go">${live?'ابدأ امتحان جديد':'ابدأ الامتحان'}</button><button class="btn ghost" data-go="#/stats">إحصائياتك</button></div>`;
+  $('#go').onclick=()=> startExam();
+  bindGo();
+}
+function startExam(){
+  const qs=buildExamQs();
+  exam={qs, i:0, ans:qs.map(()=>null), grades:qs.map(()=>null), graded:qs.map(()=>false),
+        endAt:Date.now()+EXAM_MIN*60000, startedAt:Date.now(), done:false, recorded:false};
+  saveExam(); location.hash='#/exam/run'; renderExam();
+}
+function resumeExam(){
+  exam=loadExam();
+  if(!exam || exam.done){ exam=null; location.hash='#/exam'; return; }
+  if(exam.endAt<=Date.now()){ finishExam(); return; }
+  renderExam();
+}
+function examNext(){
+  exam.i++;
+  if(exam.i>=exam.qs.length){ saveExam(); finishExam(); return; }
+  saveExam(); renderExam();
+}
+function renderExam(){
+  if(!exam){ location.hash='#/exam'; return; }
+  if(exam.done) return renderExamReport();
+  const q=exam.qs[exam.i];
+  if(!q) return finishExam();
+  const pct=Math.round(exam.i/exam.qs.length*100);
+  let body='';
+  if(q.type==='tf'){
+    body=`<div id="choices">${['صح','خطأ'].map(v=>`<button class="choice" data-v="${v}">${v}</button>`).join('')}</div>`;
+  } else if(q.type==='mcq'){
+    body=`<div id="choices">${q.opts.map((o,i)=>`<button class="choice" data-v="${i}">${'أبجد'[i]} — ${esc(o)}</button>`).join('')}</div>`;
+  } else {
+    body=`<div class="note" style="margin-top:10px">اكتب إجابتك على الورق الأول، وبعدين دوس «التالي». هتشوف الإجابة النموذجية وتقيّم نفسك في آخر الامتحان.</div>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="next">التالي ›</button></div>`;
+  }
+  const t=Math.max(0,exam.endAt-Date.now());
+  app.innerHTML=`<div class="qbar"><span class="pill mono timer ${t<5*60000?'hot':''}" id="tm">${mmss(t)}</span>
+    <div class="prog"><i style="width:${pct}%"></i></div><span class="pill mono">${exam.i+1}/${exam.qs.length}</span></div>
+  <div class="qcard">
+    <div class="qh" style="margin-bottom:10px"><span class="pill">${q.type==='tf'?'صح/غلط':q.type==='mcq'?'اختياري':'مقالي'}</span><span class="pill">${esc(q.ch)}</span></div>
+    <div class="stem">${esc(q.q)}</div>
+    ${body}
+  </div>
+  <div class="row" style="margin-top:12px"><button class="btn ghost" id="quit" style="font-size:13.5px;padding:8px 14px">اقفل الامتحان (هيتسجّل اللي جاوبته)</button></div>`;
+  if(q.type!=='essay'){
+    app.querySelectorAll('#choices .choice').forEach(b=> b.onclick=()=>{
+      exam.ans[exam.i] = q.type==='tf' ? b.dataset.v : +b.dataset.v;
+      app.querySelectorAll('#choices .choice').forEach(x=> x.classList.toggle('sel', x===b));
+      setTimeout(examNext, 110);
+    });
+  } else {
+    $('#next').onclick=()=> examNext();
+  }
+  $('#quit').onclick=()=>{ if(confirm('تقفل الامتحان وتسجّل اللي جاوبته؟')) finishExam(); };
+  startTimer();
+}
+function ansText(q,v){
+  if(v===null||v===undefined) return 'ماسيبتش إجابة';
+  if(q.type==='tf') return v;
+  if(q.type==='mcq') return 'أبجد'[v]+' — '+q.opts[v];
+  return '';
+}
+function rightText(q){ return q.type==='tf' ? q.a : (q.type==='mcq' ? ('أبجد'[q.a]+' — '+q.opts[q.a]) : q.a); }
+function examPoints(){
+  let pts=0;
+  exam.qs.forEach((q,i)=>{
+    if(q.type==='essay'){ const g=exam.grades[i]; if(g!==null) pts+=+g; }
+    else if(exam.ans[i]!==null && String(exam.ans[i])===String(q.a)) pts+=1;
+  });
+  return pts;
+}
+function finishExam(){
+  stopTimer();
+  if(!exam) return;
+  exam.done=true; exam.finishedAt=Date.now();
+  if(!exam.recorded){
+    exam.recorded=true;
+    exam.qs.forEach((q,i)=>{
+      if(q.type==='essay') return;
+      const ok = exam.ans[i]!==null && String(exam.ans[i])===String(q.a) ? 1 : 0;
+      if(exam.ans[i]!==null){ rec(q._t+':'+q.n, q.ch, ok); }
+      if(!ok) addWrong({t:q._t,id:q.n});
+    });
+    const pts=examPoints(), score=Math.round(pts/exam.qs.length*100);
+    const right=exam.qs.filter((q,i)=>q.type!=='essay'&&exam.ans[i]!==null&&String(exam.ans[i])===String(q.a)).length;
+    const p=getProg();
+    p.exam.push({score, right, total:exam.qs.length, date:new Date().toLocaleDateString('ar-EG')+' '+new Date().toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})});
+    saveProg(p);
+  }
+  saveExam();
+  location.hash='#/exam/report'; renderExamReport();
+}
+function renderExamReport(){
+  if(!exam){ location.hash='#/exam'; return; }
+  const pts=examPoints(), score=Math.round(pts/exam.qs.length*100);
+  const pending=exam.qs.filter((q,i)=>q.type==='essay'&&exam.grades[i]===null).length;
+  const used=Math.min(EXAM_MIN*60000,(exam.finishedAt||Date.now())-exam.startedAt);
+  const objQs=exam.qs.filter(q=>q.type!=='essay');
+  const objRight=objQs.filter(q=>exam.ans[exam.qs.indexOf(q)]!==null&&String(exam.ans[exam.qs.indexOf(q)])===String(q.a)).length;
+  app.innerHTML=`<div class="card score">
+    <div class="sub" style="margin:0">درجتك</div>
+    <div class="big mono" dir="ltr">${score}/100</div>
+    <div class="pill ${score>=70?'ok':'warn'}" style="margin-top:6px">${objRight} صح من ${objQs.length} موضوعي · ${pending?('فاضل '+pending+' مقالي تقيّمهم'):'كل حاجة اتقيّمت'}</div>
+    <div class="sub" style="margin:8px 0 0">الوقت اللي خدته: ${mmss(used)}</div>
+  </div>
+  ${pending?`<div class="note warn" style="margin-top:12px">في آخر الصفحة ${pending} سؤال مقالي: اقرا الإجابة النموذجية وقيّم نفسك، والدرجة هتتحدّث.</div>`:''}
+  <h2>تقرير الامتحان</h2>
+  ${exam.qs.map((q,i)=>{
+    if(q.type==='essay'){
+      const cur=exam.grades[i];
+      return `<div class="examq"><div class="row2"><span class="pill warn">مقالي</span><span class="pill">${esc(q.ch)}</span><span class="pill mono">#${i+1}</span></div>
+      <div class="qtext">${esc(q.q)}</div>
+      <div class="note" style="margin-top:8px;white-space:pre-line">${esc(q.a)}</div>
+      ${q.e?`<div class="note" style="margin-top:6px;font-size:14px">${esc(q.e)}</div>`:''}
+      <div class="egrade" data-i="${i}"><span style="font-size:13px;color:var(--tx2);align-self:center">قيّم نفسك:</span>
+      ${Object.keys(GRADES).map(g=>`<button data-g="${g}" class="${cur!==null&&String(cur)===g?'on':''}">${GRADES[g]}</button>`).join('')}</div></div>`;
+    }
+    const mine=exam.ans[i], ok = mine!==null && String(mine)===String(q.a);
+    return `<div class="examq"><div class="row2"><span class="pill ${q.type==='tf'?'':'acc'}">${q.type==='tf'?'صح/غلط':'اختياري'}</span><span class="pill">${esc(q.ch)}</span><span class="pill mono">#${i+1}</span><span class="pill ${ok?'ok':'no'}">${ok?'صح':'غلط'}</span></div>
+    <div class="qtext">${esc(q.q)}</div>
+    <div class="ansline">إجابتك: <b class="${ok?'ok':'no'}">${esc(ansText(q,mine))}</b>${ok?'':' · الصح: <b class="ok">'+esc(rightText(q))+'</b>'}</div>
+    ${q.e?`<div class="note" style="margin-top:6px;font-size:14px">${esc(q.e)}</div>`:''}</div>`;
+  }).join('')}
+  <div class="row" style="margin-top:16px"><button class="btn primary" id="again">امتحان تاني</button><button class="btn" data-go="#/stats">إحصائياتك</button><button class="btn ghost" data-go="#/exam">كل الامتحانات</button></div>`;
+  app.querySelectorAll('.egrade').forEach(el=>{
+    el.querySelectorAll('button').forEach(b=> b.onclick=()=>{
+      const i=+el.dataset.i, g=+b.dataset.g;
+      const p=getProg(); const old=exam.grades[i];
+      if(old!==null){ const c=p.ch[exam.qs[i].ch]; if(c){ c.t-=1; c.c-=+old; } const qq=p.q['essay:'+exam.qs[i].n]; if(qq){ qq.t-=1; qq.c-=+old; } }
+      exam.grades[i]=g; saveExam();
+      p.essay['essay:'+exam.qs[i].n]=String(g); saveProg(p);
+      rec('essay:'+exam.qs[i].n, exam.qs[i].ch, g);
+      renderExamReport();
+    });
+  });
+  $('#again').onclick=()=>{ exam=null; try{localStorage.removeItem(EKEY)}catch(e){} startExam(); };
+  bindGo();
+}
+
+/* ---------- stats ---------- */
+function statsView(){
+  const p=getProg();
+  let T=0,C=0; Object.keys(p.ch).forEach(k=>{ T+=p.ch[k].t; C+=p.ch[k].c; });
+  const acc=T?Math.round(C/T*100):0;
+  const answeredQ=Object.keys(p.q).length;
+  const wrongTop=Object.keys(p.q).map(k=>({k,v:p.q[k]})).filter(x=>(x.v.t-x.v.c)>0).sort((a,b)=>(b.v.t-b.v.c)-(a.v.t-a.v.c)||b.v.t-a.v.t).slice(0,10);
+  const weak=DATA.chapters.map(c=>({c,s:chStat(c)})).filter(x=>x.s).sort((a,b)=>a.s.p-b.s.p);
+  const never=DATA.chapters.filter(c=>!chStat(c));
+  const hist=(p.exam||[]).slice(-5).reverse();
+  app.innerHTML=`<h1>إحصائياتك</h1>
+  <p class="sub">كل ده محفوظ في المتصفح بس. مفيش أي حاجة بتتبعت لأي سيرفر.</p>
+  <div class="statgrid">
+    <div class="stat"><div class="n">${T}</div><div class="l">إجابة سجّلتها</div></div>
+    <div class="stat"><div class="n">${acc}%</div><div class="l">نسبة الصح</div></div>
+    <div class="stat"><div class="n">${answeredQ}</div><div class="l">سؤال مختلف حلته</div></div>
+    <div class="stat"><div class="n">${p.exam.length}</div><div class="l">امتحان كامل</div></div>
+  </div>
+  ${T===0?`<div class="note">لسه مابدأتش. اعمل اختبار صغير أو امتحان كامل، وهنا هتشوف مستواك بيتغيّر.</div>
+  <div class="row" style="margin-top:14px"><button class="btn primary" data-go="#/quiz">ابدأ اختبار</button><button class="btn" data-go="#/exam">امتحان كامل</button></div>`:''}
+  ${weak.length?`<h2>الأبواب اللي محتاجة مراجعة</h2>
+  ${weak.map(x=>`<div class="topic" style="cursor:default;margin-bottom:8px"><div class="num" style="background:${x.s.p>80?'var(--ok-soft)':x.s.p>=50?'var(--warn-soft)':'var(--no-soft)'};color:${mColor(x.s.p)}">${x.s.p}%</div><div style="flex:1;min-width:0"><b>${esc(x.c)}</b><small>${x.s.c} صح من ${x.s.t}</small><div class="mbar"><i style="width:${x.s.p}%;background:${mColor(x.s.p)}"></i></div></div></div>`).join('')}`:''}
+  ${never.length?`<div class="note" style="margin-top:12px"><b>لسه مابدأتش:</b> ${never.map(esc).join(' · ')}</div>`:''}
+  ${wrongTop.length?`<h2>الأكتر غلط</h2><div class="card" style="padding:6px 14px">${wrongTop.map((x,k)=>{
+      const [t,id]=x.k.split(':'); const q=findQ(t,+id); if(!q) return '';
+      return `<div class="rk"><div class="k">${k+1}</div><div class="b">${esc(q.q.length>110?q.q.slice(0,110)+'…':q.q)}<small>${esc(q.ch)} · غلط ${x.v.t-x.v.c} من ${x.v.t}</small></div></div>`;
+    }).join('')}</div>`:''}
+  ${hist.length?`<h2>نتايج الامتحانات</h2>${hist.map(e=>`<div class="topic" style="cursor:default;margin-bottom:8px"><div class="num" style="background:var(--acc-soft);color:var(--acc)">${e.score}</div><div><b>${e.score} من ١٠٠</b><small>${e.right} صح من ${e.total} · ${esc(e.date)}</small></div></div>`).join('')}`:''}
+  <div class="row" style="margin-top:18px"><button class="btn primary" data-go="#/exam">امتحان كامل</button><button class="btn" data-go="#/quiz">اختبار فصل</button><button class="btn ghost" data-go="#/wrongs">راجع أخطاءك</button></div>`;
+  bindGo();
+}
+
 /* ---------- router ---------- */
 function render(){
   const h=location.hash.replace(/^#\/?/,'');
@@ -612,6 +916,8 @@ function render(){
   if(p[0]==='traps') return trapsView();
   if(p[0]==='wrongs') return wrongsView();
   if(p[0]==='quiz'){ if(p[1]==='run'&&quiz) return renderQuiz(); return quizSetup(); }
+  if(p[0]==='exam'){ if(p[1]==='run') return resumeExam(); if(p[1]==='report') return renderExamReport(); return examIntro(); }
+  if(p[0]==='stats') return statsView();
   location.hash='#/';
 }
 window.addEventListener('hashchange',render);
