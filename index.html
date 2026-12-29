@@ -192,6 +192,7 @@ th{background:var(--bg3); font-weight:700}
 <footer>
   <div class="cr1">يوسف أحمد — Syntax Development</div>
   <div class="cr2">© ٢٠٢٦ · جميع الحقوق محفوظة · <span dir="ltr">01067121687</span></div>
+  <div class="cr2" style="margin-top:6px"><a href="#/videos">الفيديوهات</a> · <a href="#/final">المراجعة النهائية</a> · <a href="#/about">عن المطور</a> · <a href="#/sharh">الشرح</a></div>
 </footer>
 <script>
 const TOPICS = [
@@ -563,6 +564,59 @@ function finalView(){
   bindGo();
 }
 
+
+/* ---------- الفيديوهات + عن المطور ---------- */
+const CH_LINK='https://whatsapp.com/channel/0029VbEhKfSC1FuGln0kLL24';
+const GR_LINK='https://chat.whatsapp.com/EawfqpQ8gYkBMQ6jAFrzzG';
+
+function videosView(){
+  app.innerHTML = `<h1>الفيديوهات</h1>
+  <div class="byline">إعداد <b>يوسف أحمد</b> — Syntax Development</div>
+  <p class="sub">فيديو واحد بياخدك على المنهج كله في ١٢ دقيقة، بالرسم والستيك مان، من غير كلام محفوظ.</p>
+  <div class="card" style="padding:10px">
+    <video id="econvid" controls preload="none" playsinline poster="videos/poster.jpg" style="width:100%;display:block;border-radius:12px;background:#000">
+      <source src="videos/econ.mp4" type="video/mp4">
+      المتصفح مش بيدعم الفيديو، تقدر تنزّله من <a href="videos/econ.mp4">هنا</a>.
+    </video>
+    <div class="row" style="margin-top:10px;justify-content:space-between"><span class="pill acc">١٢:٠١ دقيقة</span><span class="pill">ستيك مان</span><span class="pill">مجاني</span></div>
+  </div>
+  <div class="note" style="margin-top:14px"><b>نصيحة:</b> اتفرج عليه مرة قبل ما تذاكر، ومرة تانية بعد ما تخلص الشرح. الفيديو مش بديل عن حل الأسئلة.</div>
+  <h2>بعد الفيديو</h2>
+  <div class="grid two">
+    <div class="tile" data-go="#/sharh"><div class="ic">◈</div><div class="tt"><b>الشرح</b><small>كل موضوع مكتوب بالتفصيل</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/bank"><div class="ic">☰</div><div class="tt"><b>بنك الأسئلة</b><small>${TF_CNT+MCQ_CNT+DATA.essay.length+DATA.model2.length} سؤال</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/final"><div class="ic" style="background:var(--acc-soft);color:var(--acc)">★</div><div class="tt"><b>المراجعة النهائية</b><small>آخر نظرة قبل الامتحان</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/quiz"><div class="ic">◎</div><div class="tt"><b>اختبر نفسك</b><small>١٠ أسئلة من أي باب</small></div><div class="chev">‹</div></div>
+  </div>`;
+  bindGo();
+}
+
+function aboutView(){
+  app.innerHTML = `<h1>عن المطور</h1>
+  <div class="byline">إعداد <b>يوسف أحمد</b> — Syntax Development</div>
+  <div class="card" style="padding:16px">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div><b style="font-size:18px">يوسف أحمد</b><div style="color:var(--tx2);font-size:14px">يوسف المصري · Syntax Development</div></div>
+      <span class="pill acc">المطور</span>
+    </div>
+    <p style="margin:12px 0 0;font-size:15.5px">الموقع ده من عملي أنا، معمول لزمايلي في الكلية ومجاني بالكامل: شرح مبسّط، بنك أسئلة، اختبارات، ومراجعة قبل الامتحان. مفيش إعلانات ولا اشتراكات، ومفيش أي بيانات بتتسجل — كل حاجة بتتحفظ في متصفحك إنت بس.</p>
+    <div class="row" style="margin-top:12px"><a class="btn" href="tel:01067121687" style="text-decoration:none">اتصل أو واتساب: <span class="mono" dir="ltr">01067121687</span></a></div>
+  </div>
+  <h2>تابعني</h2>
+  <div class="grid two">
+    <a class="tile" href="${CH_LINK}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+      <div class="ic" style="background:var(--acc-soft);color:var(--acc)">◉</div>
+      <div class="tt"><b>قناة الواتساب</b><small>كل جديد وملخصات تنزل الأول</small></div><div class="chev">‹</div></a>
+    <a class="tile" href="${GR_LINK}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">
+      <div class="ic" style="background:var(--ok-soft);color:var(--ok)">✆</div>
+      <div class="tt"><b>جروب الواتساب</b><small>أسئلة ومناقشة مع الزمايل</small></div><div class="chev">‹</div></a>
+  </div>
+  <h2>الحقوق</h2>
+  <div class="note"><b>© ٢٠٢٦ يوسف أحمد — Syntax Development.</b> كل المحتوى على الموقع ده من إعدادي، ومتاح لزمايلي مجانًا للمذاكرة. ياريت لو هتنقل حاجة، تذكر المصدر. رقم التواصل: <span class="mono" dir="ltr">01067121687</span>.</div>
+  <div class="row" style="margin-top:16px"><button class="btn primary" data-go="#/videos">شوف الفيديو</button><button class="btn" data-go="#/sharh">ابدأ الشرح</button></div>`;
+  bindGo();
+}
+
 /* ---------- views ---------- */
 function homeView(){
   const w = getWrong().length;
@@ -577,6 +631,13 @@ function homeView(){
   <div class="note acc" style="background:var(--acc-soft); border-color:transparent">
     <b>الامتحان:</b> الأربعاء ٣٠/١٢/٢٠٢٦ الساعة ١ الضهر · <span class="mono">${cd}</span>
   </div>
+  <div class="card" style="padding:0;overflow:hidden;margin-top:14px;cursor:pointer" data-go="#/videos">
+    <div style="position:relative">
+      <img src="videos/poster.jpg" alt="فيديو شرح الاقتصاد" loading="lazy" style="width:100%;display:block">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center"><div style="width:58px;height:58px;border-radius:50%;background:rgba(15,107,92,.92);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;padding-inline-start:3px">▶</div></div>
+    </div>
+    <div style="padding:11px 14px"><b>فيديو الشرح كامل</b><small style="display:block;color:var(--tx2);font-size:13.5px">١٢ دقيقة · ستيك مان · المنهج كله مرة واحدة</small></div>
+  </div>
   <div class="grid two" style="margin-top:16px">
 <div class="tile" data-go="#/final"><div class="ic" style="background:var(--acc-soft);color:var(--acc)">★</div><div class="tt"><b>المراجعة النهائية</b><small>خطة آخر ساعة · أهم النقط لكل باب · القوانين</small></div><div class="chev">‹</div></div>
         <div class="tile" data-go="#/sharh"><div class="ic">◈</div><div class="tt"><b>الشرح</b><small>${TOPICS.length} موضوع من الصفر</small></div><div class="chev">‹</div></div>
@@ -585,6 +646,12 @@ function homeView(){
     <div class="tile" data-go="#/exam"><div class="ic" style="background:var(--warn-soft);color:var(--warn)">⏱</div><div class="tt"><b>امتحان كامل</b><small>٤٠ سؤال · ٤٥ دقيقة · درجة من ١٠٠</small></div><div class="chev">‹</div></div>
     <div class="tile" data-go="#/stats"><div class="ic">▤</div><div class="tt"><b>الإحصائيات</b><small>مستواك، والأكتر غلط، والأبواب اللي محتاجة مراجعة</small></div><div class="chev">‹</div></div>
     <div class="tile" data-go="#/traps"><div class="ic">⚠</div><div class="tt"><b>ملخص المصايد</b><small>صفحة واحدة قبل الامتحان</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/videos"><div class="ic" style="background:var(--acc-soft);color:var(--acc)">▶</div><div class="tt"><b>الفيديوهات</b><small>فيديو الشرح · ١٢ دقيقة</small></div><div class="chev">‹</div></div>
+    <div class="tile" data-go="#/about"><div class="ic">✎</div><div class="tt"><b>عن المطور</b><small>مين عمل الموقع · وتواصل معايا</small></div><div class="chev">‹</div></div>
+  </div>
+  <div class="grid two" style="margin-top:12px">
+    <a class="tile" href="${CH_LINK}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic" style="background:var(--acc-soft);color:var(--acc)">◉</div><div class="tt"><b>قناة الواتساب</b><small>كل جديد وملخصات</small></div><div class="chev">‹</div></a>
+    <a class="tile" href="${GR_LINK}" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="ic" style="background:var(--ok-soft);color:var(--ok)">✆</div><div class="tt"><b>جروب الواتساب</b><small>أسئلة ومناقشة</small></div><div class="chev">‹</div></a>
   </div>
   ${w?`<div class="tile" style="margin-top:12px" data-go="#/wrongs"><div class="ic" style="background:var(--no-soft);color:var(--no)">↺</div><div class="tt"><b>راجع أخطاءك</b><small>${w} سؤال غلطت فيهم</small></div><div class="chev">‹</div></div>`:''}
   <div class="note" style="margin-top:18px">
@@ -1055,6 +1122,8 @@ function render(){
   if(p[0]==='quiz'){ if(p[1]==='run'&&quiz) return renderQuiz(); return quizSetup(); }
   if(p[0]==='exam'){ if(p[1]==='run') return resumeExam(); if(p[1]==='report') return renderExamReport(); return examIntro(); }
   if(p[0]==='final') return finalView();
+  if(p[0]==='videos') return videosView();
+  if(p[0]==='about') return aboutView();
   if(p[0]==='stats') return statsView();
   location.hash='#/';
 }
