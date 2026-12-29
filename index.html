@@ -495,6 +495,7 @@ function bankView(){
   app.innerHTML = `<h1>بنك الأسئلة</h1>
   <p class="sub">${TF_CNT} صح/غلط + ${MCQ_CNT} اختياري + ${DATA.essay.length} مقالي + نموذج امتحان تاني (${DATA.model2.length} سؤال). دوس على السؤال يظهر الجواب.</p>
   <div class="chips">${['الكل','صح/غلط','اختياري','مقالي','نموذج تاني'].map(c=>`<div class="chip ${c===bankFilter?'on':''}" data-f="${c}">${c}</div>`).join('')}</div>
+  ${bankFilter==='مقالي'?`<div class="note warn" style="margin-bottom:12px"><b>ملاحظة:</b> المقالي الموجود ٦ أسئلة (١، ٢، ٦، ٧، ٨، ١٠). س٣ و٤ و٥ و٩ مش موجودين في الصور اللي وصلتني، فمش هتلاقيهم هنا.</div>`:''}
   <div id="qlist">${list.map((q,k)=>qCard(q,k)).join('')}</div>`;
   app.querySelectorAll('.chip').forEach(c=> c.onclick=()=>{ bankFilter=c.dataset.f; bankView(); });
   app.querySelectorAll('.q').forEach(el=>{
