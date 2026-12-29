@@ -6,6 +6,7 @@
 <title>مبادئ الاقتصاد — شرح وامتحانات</title>
 <meta name="description" content="شرح مبادئ الاقتصاد من الصفر + بنك أسئلة كامل + اختبارات تفاعلية + ملخص المصايد. إعداد يوسف أحمد.">
 <meta name="theme-color" content="#0f6b5c">
+<meta name="author" content="يوسف أحمد — Syntax Development">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -95,7 +96,9 @@ li{margin:5px 0}
 .kv dt{font-weight:700; color:var(--acc)}
 .kv dd{margin:0}
 .eq{background:var(--bg3); border-radius:10px; padding:8px 12px; font-weight:700; display:inline-block; margin:6px 0; direction:rtl}
-footer{text-align:center; color:var(--tx2); font-size:13px; padding:26px 16px 10px}
+footer{text-align:center; color:var(--tx2); font-size:13px; padding:26px 16px 10px; border-top:1px solid var(--line); margin-top:26px}
+footer .cr1{font-weight:800; color:var(--tx); font-size:14px}
+footer .cr2{font-size:12.5px; margin-top:2px; font-variant-numeric:tabular-nums}
 /* topics list */
 .topic{
   display:flex; gap:12px; align-items:flex-start; padding:13px 15px; cursor:pointer;
@@ -170,6 +173,8 @@ th{background:var(--bg3); font-weight:700}
 .examq .row2{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
 .ansline{font-size:14.5px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
 .ansline b.ok{color:var(--ok)} .ansline b.no{color:var(--no)}
+.byline{font-size:13.5px;color:var(--tx2);margin:2px 0 10px}
+.byline b{color:var(--acc)}
 </style>
 </head>
 <body>
@@ -184,7 +189,10 @@ th{background:var(--bg3); font-weight:700}
   </div>
 </header>
 <main class="wrap" id="app"></main>
-<footer>© ٢٠٢٦ يوسف أحمد — Syntax Development · 01067121687<br><span style="opacity:.75">جميع الحقوق محفوظة</span></footer>
+<footer>
+  <div class="cr1">يوسف أحمد — Syntax Development</div>
+  <div class="cr2">© ٢٠٢٦ · جميع الحقوق محفوظة · <span dir="ltr">01067121687</span></div>
+</footer>
 <script>
 const TOPICS = [
 {t:"الاقتصاد يعني إيه؟",s:"التعريف، ليه هو علم اختيار، وبدايته",h:`
@@ -437,6 +445,7 @@ function homeView(){
   let cd = hrs>24 ? `فاضل ${Math.floor(hrs/24)} يوم و ${hrs%24} ساعة` : hrs>0 ? `فاضل ${hrs} ساعة` : 'وقت الامتحان';
   app.innerHTML = `
   <h1>مبادئ الاقتصاد</h1>
+  <div class="byline">إعداد <b>يوسف أحمد</b> — Syntax Development</div>
   <p class="sub">كل المنهج مشروح من الصفر، و${TF_CNT+MCQ_CNT} سؤال في بنك الأسئلة، وامتحانات تفاعلية بالتصحيح والشرح.</p>
   <div class="note acc" style="background:var(--acc-soft); border-color:transparent">
     <b>الامتحان:</b> الأربعاء ٣٠/١٢/٢٠٢٦ الساعة ١ الضهر · <span class="mono">${cd}</span>
