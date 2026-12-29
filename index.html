@@ -477,7 +477,8 @@ function qCard(q,k){
     body = `<div style="white-space:pre-line">${esc(q.a)}</div>`;
   }
   const ans = `<div class="ans">${body}${q.e?`<div class="note" style="margin-top:10px">${esc(q.e)}</div>`:''}</div>`;
-  return `<div class="q"><div class="qh"><span class="${cls}">${lab}</span><span class="pill">${esc(q.ch||'')}</span><span class="pill mono">#${k+1}</span></div>
+  const chPill = (q.ch && q.ch!==lab) ? `<span class="pill">${esc(q.ch)}</span>` : '';
+  return `<div class="q"><div class="qh"><span class="${cls}">${lab}</span>${chPill}<span class="pill mono">#${k+1}</span></div>
   <div class="qtext">${esc(q.q)}</div>${ans}<span class="showmore">اعرض الجواب</span></div>`;
 }
 
