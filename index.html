@@ -448,6 +448,7 @@ function offCard(q){
   } else if(q._t==='tf'){
     body=`<div class="note ${q.a==='صح'?'ok':'no'}" style="margin:8px 0 0"><b>${q.a}</b></div>`;
   } else {
+    lab='مقالي'; cls='pill warn';
     body=`<div style="white-space:pre-line">${esc(q.a)}</div>`;
   }
   const ex=q.e?`<div class="note" style="margin-top:10px"><b>ليه؟</b> ${esc(q.e)}</div>`:'';
