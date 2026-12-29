@@ -537,6 +537,8 @@ const FINAL_QA = [
 ];
 
 
+const AR_D='٠١٢٣٤٥٦٧٨٩';
+function arNum(n){ return String(n).split('').map(d=>AR_D[+d]||d).join(''); }
 function finalView(){
   app.innerHTML = `<h1>المراجعة النهائية</h1>
   <div class="byline">إعداد <b>يوسف أحمد</b> — Syntax Development</div>
@@ -546,14 +548,14 @@ function finalView(){
   <div class="card" style="padding:6px 14px">${FINAL_PLAN.map(p=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><span class="pill acc" style="flex:0 0 auto">${esc(p[0])}</span><span style="flex:1;font-size:15.5px">${esc(p[1])}</span></div>`).join('')}</div>
   <h2>الورقة اللي تتقرا قبل ما تدخل</h2>
   ${FINAL_RULES.map((c,i)=>`<div class="card" style="padding:14px 16px;margin-bottom:12px">
-    <div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:16px">${i+1}. ${esc(c.t)}</b><span class="pill">${c.items.length} نقطة</span></div>
+    <div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:16px">${arNum(i+1)}. ${esc(c.t)}</b><span class="pill">${arNum(c.items.length)} نقط</span></div>
     <ul style="margin:10px 0 0;padding-inline-start:18px;font-size:15.5px;line-height:1.95">${c.items.map(x=>`<li style="margin-bottom:6px">${esc(x)}</li>`).join('')}</ul>
   </div>`).join('')}
   <h2>القوانين اللي تتكتب في أول الورقة</h2>
   <div class="card" style="padding:6px 14px">${FINAL_FORMULAS.map(f=>`<div class="rk"><div class="b"><b>${esc(f[0])}</b><small class="mono" style="font-size:13.5px">${esc(f[1])}</small></div></div>`).join('')}</div>
   <h2>اختبر نفسك في ١٠ دقايق</h2>
   <p class="sub">دوس على السؤال تشوف الإجابة. لو عرفت ١٠ من ١٢ يبقى إنت جاهز.</p>
-  <div id="qlist">${FINAL_QA.map((q,i)=>`<div class="q"><div class="qh"><span class="pill acc">سؤال</span><span class="pill mono">#${i+1}</span></div><div class="qtext">${esc(q[0])}</div><div class="ans"><div style="white-space:pre-line">${esc(q[1])}</div></div><span class="showmore">اعرض الإجابة</span></div>`).join('')}</div>
+  <div id="qlist">${FINAL_QA.map((q,i)=>`<div class="q"><div class="qh"><span class="pill acc">سؤال</span><span class="pill mono">#${arNum(i+1)}</span></div><div class="qtext">${esc(q[0])}</div><div class="ans"><div style="white-space:pre-line">${esc(q[1])}</div></div><span class="showmore">اعرض الإجابة</span></div>`).join('')}</div>
   <div class="row" style="margin-top:18px"><button class="btn primary" data-go="#/traps">ملخص المصايد</button><button class="btn" data-go="#/quiz">اعمل اختبار</button><button class="btn ghost" data-go="#/sharh">ارجع للشرح</button></div>`;
   app.querySelectorAll('.q').forEach(el=>{
     el.querySelector('.showmore').onclick = ()=>{ el.classList.toggle('open'); el.querySelector('.showmore').textContent = el.classList.contains('open')?'إخفاء الإجابة':'اعرض الإجابة'; };
