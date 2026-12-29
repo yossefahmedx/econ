@@ -543,7 +543,7 @@ function finalView(){
   <p class="sub">مراجعة سريعة معمولة من شرح الموقع وبنك أسئلته، بصياغتنا. اقراها مرة واحدة من فوق لتحت قبل ما تدخل الامتحان.</p>
   <div class="note" style="background:var(--acc-soft); border-color:transparent"><b>الامتحان:</b> الأربعاء ٣٠/١٢/٢٠٢٦ الساعة ١ الضهر. الصفحة دي مش بديل عن الشرح، دي آخر نظرة قبل ما تقفل الكتاب.</div>
   <h2>خطة آخر ساعة</h2>
-  <div class="card" style="padding:6px 14px">${FINAL_PLAN.map(p=>`<div class="rk"><div class="k">${esc(p[0])}</div><div class="b">${esc(p[1])}</div></div>`).join('')}</div>
+  <div class="card" style="padding:6px 14px">${FINAL_PLAN.map(p=>`<div style="display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)"><span class="pill acc" style="flex:0 0 auto">${esc(p[0])}</span><span style="flex:1;font-size:15.5px">${esc(p[1])}</span></div>`).join('')}</div>
   <h2>الورقة اللي تتقرا قبل ما تدخل</h2>
   ${FINAL_RULES.map((c,i)=>`<div class="card" style="padding:14px 16px;margin-bottom:12px">
     <div class="row" style="justify-content:space-between;align-items:center"><b style="font-size:16px">${i+1}. ${esc(c.t)}</b><span class="pill">${c.items.length} نقطة</span></div>
