@@ -582,7 +582,7 @@ function renderResult(){
   const msg = pct>=90?'ممتاز، إنت جاهز':pct>=70?'كويس، راجع الغلط وبقيت تمام':pct>=50?'محتاج مراجعة سريعة للفصل':'اقرا الشرح تاني قبل ما تكمل';
   app.innerHTML=`<div class="card score">
     <div class="sub" style="margin:0">نتيجتك</div>
-    <div class="big mono">${sc} / ${total}</div>
+    <div class="big mono" dir="ltr">${sc}/${total}</div>
     <div class="pill ${pct>=70?'ok':'warn'}" style="margin-top:6px">${pct}% · ${msg}</div>
   </div>
   ${quiz.wrong.length?`<h2>اللي غلطت فيه (${quiz.wrong.length})</h2>`+quiz.wrong.map((w,k)=>{
